@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251f">
+  <title>عرض تكلفة وتنفيذ نظام السوبر ماركت</title>
+  <style>
+    :root{
+      --bg:#f4f7f5;--surface:#fff;--ink:#17251f;--muted:#68766f;
+      --green:#176b4b;--green2:#23865f;--mint:#e7f3ec;--line:#e3eae5;
+      --gold:#d7a84b;--shadow:0 18px 55px rgba(20,48,35,.08);--radius:22px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,calc(100% - 36px));margin:auto}
+    .topbar{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:22px}
+    .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+    .nav{display:flex;gap:22px;color:var(--muted);font-size:13px}
+    .nav a:hover{color:var(--green)}
+    .hero{background:linear-gradient(125deg,#10251f 0%,#174d38 62%,#247653 100%);border-radius:30px;color:#fff;padding:56px 52px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .hero:after{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,255,255,.12);border-radius:50%;left:-110px;top:-170px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:6px 13px;border-radius:99px;font-size:12px;color:#e6f4eb}
+    .hero h1{font-size:clamp(29px,5vw,48px);line-height:1.35;margin:18px 0 12px;max-width:720px}
+    .hero p{color:#d5e7dc;max-width:650px;margin:0 0 28px;font-size:16px}
+    .hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:24px;position:relative;z-index:1}
+    .price-label{font-size:13px;color:#c4dfcf}
+    .price{font-size:clamp(38px,6vw,58px);font-weight:900;line-height:1.2;letter-spacing:-1px}
+    .price span{font-size:17px;font-weight:600;letter-spacing:0}
+    .hero-note{font-size:12px;color:#d5e7dc;max-width:270px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+    .btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .btn-light{background:#fff;color:var(--green)}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+    section{padding:58px 0 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}
+    .section-head h2{font-size:25px;margin:0 0 5px}
+    .section-head p{margin:0;color:var(--muted);font-size:13px}
+    .tag{background:var(--mint);color:var(--green);border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700;white-space:nowrap}
+    .summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .stat,.card,.cost-wrap,.feature-card,.timeline-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 7px 25px rgba(20,48,35,.035)}
+    .stat{padding:20px}
+    .stat-icon{width:38px;height:38px;border-radius:12px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:18px;margin-bottom:12px}
+    .stat strong{display:block;font-size:20px}
+    .stat span{color:var(--muted);font-size:12px}
+    .cost-wrap{padding:26px}
+    .cost-row{display:grid;grid-template-columns:1fr 120px;gap:20px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+    .cost-row:last-of-type{border:0}
+    .cost-name{font-weight:700;font-size:14px}
+    .cost-desc{font-size:11px;color:var(--muted);margin-top:3px}
+    .cost-value{text-align:left;font-weight:800;font-variant-numeric:tabular-nums}
+    .bar{height:7px;background:#edf2ee;border-radius:99px;margin-top:9px;overflow:hidden}
+    .bar i{height:100%;display:block;background:linear-gradient(90deg,var(--green2),#70b78e);border-radius:99px}
+    .total{margin-top:20px;padding:18px 20px;background:#eff7f1;border:1px solid #d9ecdf;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .total strong{font-size:25px;color:var(--green)}
+    .total span{font-size:12px;color:var(--muted)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature-card{padding:22px}
+    .feature-icon{font-size:22px;width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;margin-bottom:13px}
+    .feature-card h3{font-size:16px;margin:0 0 8px}
+    .feature-card p{font-size:12px;color:var(--muted);margin:0 0 12px}
+    ul{padding-right:18px;margin:0;color:#43534a;font-size:12px}
+    li{margin:5px 0}
+    .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .platform{padding:22px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+    .platform b{font-size:16px;display:block;margin-bottom:5px}
+    .platform span{font-size:12px;color:var(--muted)}
+    .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .step{background:#fff;border:1px solid var(--line);padding:18px;border-radius:16px;position:relative}
+    .step-num{width:28px;height:28px;border-radius:9px;background:var(--green);color:white;display:grid;place-items:center;font-weight:800;font-size:12px;margin-bottom:10px}
+    .step b{font-size:13px;display:block}
+    .step span{font-size:11px;color:var(--muted)}
+    .excluded{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .excluded div{background:#fff;border:1px solid var(--line);padding:12px 15px;border-radius:12px;font-size:12px;color:#536158}
+    .excluded div:before{content:"—";color:#c18a3b;font-weight:900;margin-left:8px}
+    .note{margin-top:18px;background:#fff8e9;border:1px solid #f0e2bf;border-radius:15px;padding:16px;color:#725b2d;font-size:12px}
+    .footer{margin-top:65px;background:#10251f;color:#d9e7df;padding:32px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .footer strong{color:#fff}
+    .footer small{font-size:11px;color:#a9c0b2}
+    @media(max-width:800px){
+      .nav{display:none}.hero{padding:34px 25px}.hero-bottom{align-items:start;flex-direction:column}
+      .summary-grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}
+      .flow{grid-template-columns:repeat(2,1fr)}.section-head{align-items:start;flex-direction:column}
+    }
+    @media(max-width:540px){
+      .container{width:min(100% - 24px,1120px)}.hero{border-radius:22px;padding:29px 20px}
+      .hero p{font-size:14px}.summary-grid{gap:9px}.stat{padding:15px}.stat strong{font-size:17px}
+      .features,.platforms{grid-template-columns:1fr}.cost-wrap{padding:17px}.cost-row{grid-template-columns:1fr 95px;gap:8px}
+      .cost-value{font-size:12px}.total{align-items:start;flex-direction:column}.flow{gap:9px}.step{padding:14px}
+      .excluded{grid-template-columns:1fr}.footer-inner{align-items:start;flex-direction:column}
+    }
+    @media print{
+      body{background:#fff}.container{width:100%}.hero,.stat,.card,.cost-wrap,.feature-card,.timeline-card{box-shadow:none}
+      .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.actions,.nav{display:none}
+      section{padding-top:30px}.footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    }
+  </style>
+</head>
+<body>
+  <header class="container topbar">
+    <div class="brand">
+      <div class="brand-mark">س</div>
+      <div>نظام السوبر ماركت<small>عرض فني ومالي – الإصدار الأول</small></div>
+    </div>
+    <nav class="nav">
+      <a href="#scope">نطاق العمل</a>
+      <a href="#features">المميزات</a>
+      <a href="#cost">التكلفة</a>
+      <a href="#timeline">التنفيذ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="eyebrow">✦ عرض تنفيذ نظام رقمي متكامل</span>
+      <h1>إدارة أسهل للطلبات، وتجربة تسوق أفضل لعملائك</h1>
+      <p>منظومة سوبر ماركت تشمل تطبيقًا للعملاء والموظفين على iOS وAndroid، مع لوحة تحكم إدارية على الكمبيوتر لمتابعة المنتجات والطلبات والتوصيل من مكان واحد.</p>
+      <div class="hero-bottom">
+        <div>
+          <div class="price-label">إجمالي تكلفة تنفيذ المشروع</div>
+          <div class="price">60,000 <span>جنيه مصري</span></div>
+        </div>
+        <div class="hero-note">ميزانية محددة للإصدار الأول (MVP)، مع التركيز على الوظائف الأساسية المطلوبة دون إضافة أنظمة المخازن أو الكاشير.</div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-light" href="#cost">عرض تفاصيل التكلفة ↓</a>
+        <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+    </div>
+
+    <section id="scope">
+      <div class="section-head">
+        <div><h2>ماذا يشمل المشروع؟</h2><p>النظام مصمم لفرع واحد وتشغيل يومي مبسط.</p></div>
+        <span class="tag">MVP – الإصدار الأول</span>
+      </div>
+      <div class="summary-grid">
+        <div class="stat"><div class="stat-icon">📱</div><strong>iOS + Android</strong><span>تطبيق موحد للعملاء والموظفين</span></div>
+        <div class="stat"><div class="stat-icon">💻</div><strong>Desktop</strong><span>لوحة تحكم الإدارة</span></div>
+        <div class="stat"><div class="stat-icon">🛒</div><strong>2,000+</strong><span>منتج قابل للإدارة</span></div>
+        <div class="stat"><div class="stat-icon">🚚</div><strong>10 مندوبين</strong><span>إسناد ومتابعة طلبات التوصيل</span></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div><h2>المميزات التي ستحصل عليها</h2><p>كل جزء يخدم خطوة واضحة في دورة الطلب.</p></div>
+      </div>
+      <div class="features">
+        <article class="feature-card">
+          <div class="feature-icon">🛍️</div><h3>تطبيق العملاء</h3>
+          <p>تجربة تسوق من الهاتف بسهولة.</p>
+          <ul><li>إنشاء حساب وتسجيل الدخول</li><li>تصفح وبحث وتصنيف المنتجات</li><li>السلة وتأكيد الطلب</li><li>اختيار الوزن وحساب السعر التقديري</li><li>العناوين وسجل الطلبات</li><li>متابعة حالة الطلب والإشعارات</li></ul>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🧑‍💼</div><h3>تطبيق الموظفين</h3>
+          <p>تطبيق واحد بواجهات وصلاحيات مختلفة حسب دور المستخدم.</p>
+          <ul><li>موظف تجهيز الطلبات</li><li>عرض تفاصيل الطلب والمنتجات</li><li>تسجيل الوزن الفعلي</li><li>تحديث حالة التجهيز</li><li>المندوب يرى الطلبات المسندة إليه</li><li>تحديث حالة التوصيل وتأكيد التحصيل</li></ul>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🖥️</div><h3>لوحة تحكم الإدارة</h3>
+          <p>إدارة العمليات اليومية من الكمبيوتر.</p>
+          <ul><li>ملخص الطلبات ومؤشرات أساسية</li><li>إدارة المنتجات والتصنيفات والأسعار</li><li>إدارة العروض والخصومات</li><li>مراجعة الطلبات وتوزيعها يدويًا</li><li>إدارة العملاء والموظفين والمندوبين</li><li>تقارير أساسية للطلبات والمبيعات</li></ul>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⚖️</div><h3>المنتجات التي تباع بالوزن</h3>
+          <p>احتساب نهائي بناءً على الوزن الفعلي أثناء التجهيز.</p>
+          <ul><li>العميل يحدد الوزن المطلوب</li><li>عرض سعر تقديري عند الطلب</li><li>الموظف يسجل الوزن الفعلي</li><li>إعادة حساب إجمالي الطلب تلقائيًا</li><li>إرسال الإجمالي النهائي للعميل للتأكيد</li></ul>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📊</div><h3>إدارة المنتجات وExcel</h3>
+          <p>إدارة مرنة للكتالوج بالطريقة اليدوية أو الجماعية.</p>
+          <ul><li>إضافة وتعديل وحذف المنتجات يدويًا</li><li>استيراد المنتجات من Excel</li><li>تصدير بيانات المنتجات إلى Excel</li><li>التحقق من البيانات قبل الاستيراد</li><li>عرض الأخطاء وأرقام الصفوف</li><li>منع التكرار باستخدام كود المنتج SKU</li></ul>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🔔</div><h3>الطلبات والإشعارات</h3>
+          <p>متابعة الطلب من إنشائه حتى التسليم.</p>
+          <ul><li>حالات واضحة للطلب والتجهيز والتوصيل</li><li>إسناد يدوي للموظف والمندوب</li><li>إشعارات بتحديثات حالة الطلب</li><li>الدفع نقدًا عند الاستلام</li><li>تسجيل تأكيد التسليم والتحصيل</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>المنصات والتقنيات</h2><p>تطوير مركزي لتقليل التكرار وتسهيل الصيانة.</p></div></div>
+      <div class="platforms">
+        <div class="platform"><b>📲 تطبيق الهاتف</b><span>Flutter – تطبيق واحد يعمل على iOS وAndroid، بواجهات متعددة حسب الصلاحية.</span></div>
+        <div class="platform"><b>🖥️ لوحة الإدارة</b><span>Vue 3 + Inertia – لوحة ويب متوافقة مع شاشات الكمبيوتر.</span></div>
+        <div class="platform"><b>⚙️ النظام الخلفي</b><span>Laravel + MySQL + REST API – لإدارة البيانات والطلبات والصلاحيات.</span></div>
+      </div>
+    </section>
+
+    <section id="cost">
+      <div class="section-head">
+        <div><h2>تفاصيل تكلفة التنفيذ</h2><p>توزيع واضح لقيمة المشروع على مراحل ومكونات التطوير.</p></div>
+        <span class="tag">بالجنيه المصري</span>
+      </div>
+      <div class="cost-wrap">
+        <div class="cost-row"><div><div class="cost-name">تحليل المتطلبات وتصميم UI/UX</div><div class="cost-desc">تحديد تدفقات العمل وتصميم واجهات التطبيق ولوحة الإدارة.</div><div class="bar"><i style="width:6.67%"></i></div></div><div class="cost-value">4,000 ج.م</div></div>
+        <div class="cost-row"><div><div class="cost-name">Backend + Database + APIs</div><div class="cost-desc">قاعدة البيانات، الحسابات، الصلاحيات، المنتجات والطلبات.</div><div class="bar"><i style="width:18.33%"></i></div></div><div class="cost-value">11,000 ج.م</div></div>
+        <div class="cost-row"><div><div class="cost-name">تطبيق Flutter – iOS وAndroid</div><div class="cost-desc">تطبيق موحد للعملاء والموظفين والمندوبين بصلاحيات مختلفة.</div><div class="bar"><i style="width:31.67%"></i></div></div><div class="cost-value">19,000 ج.م</div></div>
+        <div class="cost-row"><div><div class="cost-name">لوحة تحكم الإدارة Desktop</div><div class="cost-desc">إدارة المنتجات والطلبات والمستخدمين والتقارير الأساسية.</div><div class="bar"><i style="width:16.67%"></i></div></div><div class="cost-value">10,000 ج.م</div></div>
+        <div class="cost-row"><div><div class="cost-name">نظام الوزن والتسعير والطلبات</div><div class="cost-desc">تسجيل الوزن النهائي وإعادة حساب إجمالي الطلب والتأكيد.</div><div class="bar"><i style="width:8.33%"></i></div></div><div class="cost-value">5,000 ج.م</div></div>
+        <div class="cost-row"><div><div class="cost-name">Excel Import / Export</div><div class="cost-desc">استيراد وتصدير المنتجات مع التحقق من البيانات والأخطاء.</div><div class="bar"><i style="width:5%"></i></div></div><div class="cost-value">3,000 ج.م</div></div>
+        <div class="cost-row"><div><div class="cost-name">الاختبارات والتجهيز للنشر</div><div class="cost-desc">اختبار الوظائف والتكامل ومعالجة الأخطاء وتجهيز الإصدار.</div><div class="bar"><i style="width:8.33%"></i></div></div><div class="cost-value">5,000 ج.م</div></div>
+        <div class="cost-row"><div><div class="cost-name">احتياطي التعديلات والمشكلات</div><div class="cost-desc">هامش مخصص للملاحظات والمشكلات ضمن النطاق المتفق عليه.</div><div class="bar"><i style="width:5%"></i></div></div><div class="cost-value">3,000 ج.م</div></div>
+        <div class="total"><div><strong>60,000 جنيه مصري</strong><br><span>إجمالي تكلفة تنفيذ الإصدار الأول</span></div><span>يشمل البنود الموضحة أعلاه</span></div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-head"><div><h2>خطة ومدة التنفيذ</h2><p>المدة المستهدفة من بداية العمل وحتى التسليم.</p></div><span class="tag">9–10 أسابيع</span></div>
+      <div class="flow">
+        <div class="step"><div class="step-num">1</div><b>تحليل وتصميم</b><span>أسبوع واحد</span></div>
+        <div class="step"><div class="step-num">2</div><b>Backend وقاعدة البيانات</b><span>أسبوعان</span></div>
+        <div class="step"><div class="step-num">3</div><b>تطبيق الهاتف</b><span>3 أسابيع</span></div>
+        <div class="step"><div class="step-num">4</div><b>لوحة الإدارة</b><span>أسبوعان</span></div>
+        <div class="step"><div class="step-num">5</div><b>التكامل والاختبارات</b><span>أسبوع إلى أسبوعين</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>ما لا يشمله الإصدار الأول</h2><p>استبعاد هذه الأنظمة يساعد على الالتزام بالميزانية والمدة.</p></div></div>
+      <div class="excluded">
+        <div>إدارة المخازن والمخزون وحركاته</div><div>نظام الكاشير POS</div>
+        <div>المحاسبة المتكاملة والفواتير الضريبية</div><div>الدفع الإلكتروني والمحافظ</div>
+        <div>التتبع المباشر GPS للمندوبين</div><div>تعدد الفروع والمخازن</div>
+        <div>التكامل مع أجهزة الكاشير أو أنظمة خارجية</div><div>نظام ERP متكامل</div>
+      </div>
+      <div class="note"><strong>ملاحظة تشغيلية:</strong> لا يتضمن النظام إدارة كميات المخزون تلقائيًا. ستتم إدارة توافر المنتجات يدويًا من لوحة الإدارة، كما أن توزيع الطلبات على الموظفين والمندوبين سيكون يدويًا.</div>
+    </section>
+
+    <section>
+      <div class="section-head"><div><h2>متطلبات وملاحظات قبل بدء التنفيذ</h2><p>لتحديد المسؤوليات وتجنب أي تكاليف غير متوقعة.</p></div></div>
+      <div class="card" style="padding:22px">
+        <ul>
+          <li>يوفر العميل بيانات المنتجات والصور والأسعار والتصنيفات.</li>
+          <li>يوفر العميل بيانات وحسابات الموظفين والمندوبين المطلوب إضافتهم.</li>
+          <li>رسوم الاستضافة والدومين وحسابات Apple Developer وGoogle Play والخدمات الخارجية غير مشمولة في تكلفة التطوير.</li>
+          <li>أي ميزة جديدة خارج نطاق العمل الموضح يتم تقييمها وتسعيرها بشكل منفصل قبل تنفيذها.</li>
+          <li>يتم اعتماد التصميم وتدفقات العمل قبل بدء التطوير الفعلي.</li>
+          <li>يتم الاتفاق على آلية تسليم الكود المصدري وبيانات التشغيل وفترة ضمان إصلاح الأخطاء في عقد التنفيذ.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>نظام السوبر ماركت – عرض فني ومالي</strong><br><small>حل عملي لإدارة الطلبات وخدمة العملاء والتوصيل.</small></div>
+      <small>إجمالي تكلفة التنفيذ: 60,000 جنيه مصري</small>
+    </div>
+  </footer>
+</body>
+</html>
